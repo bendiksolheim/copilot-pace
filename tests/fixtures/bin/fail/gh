@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fake `gh`: the API answers 404, like gh does for an unknown endpoint.
+printf 'HTTP/2.0 404 Not Found\r\nContent-Type: application/json\r\n\r\n{"message":"Not Found"}'
+echo 'gh: Not Found (HTTP 404)' >&2
+exit 1

@@ -1,0 +1,3 @@
+/target
+# Raw API response with personal data; a sanitized copy lives in tests/fixtures/
+/copilot_internal_user.json

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fake `gh`: echoes its arguments and environment, exits with code 3.
+printf '%s\n' "$@"
+echo "prompt=$GH_PROMPT_DISABLED notifier=$GH_NO_UPDATE_NOTIFIER" >&2
+exit 3
