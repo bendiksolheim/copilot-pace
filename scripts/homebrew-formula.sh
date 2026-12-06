@@ -31,8 +31,9 @@ cat <<EOF
 class CopilotPace < Formula
   desc "One-line GitHub Copilot credit pace meter"
   homepage "https://github.com/$repo"
-  version "$version"
   license "MIT"
+
+  depends_on "gh"
 
   on_macos do
     on_arm do
@@ -51,8 +52,6 @@ $(block aarch64-unknown-linux-gnu)
 $(block x86_64-unknown-linux-gnu)
     end
   end
-
-  depends_on "gh"
 
   def install
     bin.install "copilot-pace"
