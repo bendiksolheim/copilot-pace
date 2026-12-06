@@ -5,7 +5,7 @@ build:
     cargo build
 
 # Build optimized release binary
-release:
+build-release:
     cargo build --release
 
 # Single run (pass extra args, e.g. `just run --skip 2026-12-24`)
@@ -41,9 +41,13 @@ lint:
 check: lint cov
 
 # Release binary size and biggest contributors
-size: release
+size: build-release
     ls -lh target/release/copilot-pace
     cargo bloat --release -n 15
+
+# Release: bump (patch|minor|major|X.Y.Z), check, commit, tag, push; CI does the rest
+release BUMP:
+    @scripts/release.sh {{BUMP}}
 
 # Install to ~/.cargo/bin
 install:
