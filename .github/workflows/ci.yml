@@ -12,6 +12,11 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
 
+# Explicit bash adds pipefail, so `cargo llvm-cov ... | tee` fails on a coverage drop.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   lint:
     runs-on: ubuntu-latest
